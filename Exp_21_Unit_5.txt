@@ -1,0 +1,50 @@
+Experiment_21
+=============
+
+QUESTION / AIM
+To write a C program to declare a pointer, initialize it with the address of an integer variable, and display the
+value and address of the variable using both the variable and the pointer.
+
+C PROGRAM
+----------
+#include <stdio.h>
+
+           int main() {
+              int num;
+              int *ptr;
+
+               printf("Enter an integer value: ");
+               scanf("%d", &num);
+
+               ptr = &num; // ptr now holds the address of num
+
+               printf("\n--- Using the variable directly ---\n");
+               printf("Value of num = %d\n", num);
+               printf("Address of num = %p\n", (void*)&num);
+
+               printf("\n--- Using the pointer ---\n");
+               printf("Value via ptr (*ptr) = %d\n", *ptr);
+               printf("Address stored in ptr = %p\n", (void*)ptr);
+
+               return 0;
+           }
+
+SAMPLE OUTPUT
+-------------
+Enter an integer value: 25
+
+
+
+
+
+         --- Using the variable directly ---
+         Value of num = 25
+         Address of num = 0x7ffee2b3a9a0
+
+         --- Using the pointer ---
+         Value via ptr (*ptr) = 25
+         Address stored in ptr = 0x7ffee2b3a9a0
+
+         (Note: actual memory addresses will vary each time the program is run.)
+
+NOTE: Memory addresses in the sample output are examples; your actual addresses will differ each run/system.
